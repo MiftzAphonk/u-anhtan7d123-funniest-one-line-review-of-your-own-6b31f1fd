@@ -70,6 +70,8 @@ def main() -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(LINE + "\n")
+        # mkstemp creates 0600; normalize so the gate can read the entry.
+        os.chmod(tmp, 0o644)
         os.replace(tmp, dest)
     except BaseException:
         try:
